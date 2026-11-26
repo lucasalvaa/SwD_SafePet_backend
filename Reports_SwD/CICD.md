@@ -73,13 +73,6 @@ invariati rispetto alla baseline.
     if-no-files-found: ignore
 ```
 
-## Aggiornamento delle dipendenze
-Tutte le dipendenze all'interno del file `pom.xml` sono state aggiornate all'ultima versione.
-Il gruppo `com.openhtmltopdf`, non più mantenuto, è stato sostituito con `io.github.openhtmltopdf`.
-
-Inoltre, nel tag \<properties> sono state aggiunte delle variabili (e.g., `<jjwt.version>0.12.6</jjwt.version>`) affinché, qualora vi fossero
-più dipendenze che attingono da uno stesso gruppo, ognuna di esse aggiorni il gruppo alla stessa versione in modo consistente.
-
 ## Salvataggio del file .jar
 Per evitare di eseguire una seconda volta la build del progetto in fase di Continuous Delivery, si può salvare l'artefatto `target/backend.jar`.
 Lo snippet sottostante riporta un nuovo step aggiunto al workflow, con un controllo per effettuare il salvataggio soltanto quando l'evento è un _push_ sul main, i.e., non quando l'evento è una _pull request_.
