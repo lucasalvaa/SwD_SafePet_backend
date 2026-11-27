@@ -65,6 +65,7 @@ jobs:
           path: target/site/checkstyle.html
           if-no-files-found: ignore
 
+      # Salvataggio su CodeCov
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         if: success() || failure()
