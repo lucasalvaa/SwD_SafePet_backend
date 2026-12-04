@@ -15,7 +15,7 @@ Tutti e tre i servizi hanno l'attributo `restart: on-failure:3`: se il container
 
 ### Setup del workflow e download del JAR 
 Il workflow si avvia solo quando termina il precedente `CI Pipeline` (evento `workflow_run`, tipo `completed`, branch `main`).
-Inoltre, è presente un controllo di robustezza per eseguire i jobs solo se la CI è terminata con successo e se l'evento d'origine è un `push`. In altre parole, riteniamo utile creare l'immagine Docker solo quando le pull request vengono integrate sul branch principale.
+Inoltre, è presente un job chiamato `check_changes` che permette all'immagine di essere buildata solo se (1) la CI è terminata con successo, (2) l'evento d'origine è un `push` e (3) nel commit sono stati modificati solo i file `Dockerfile`, `pom.xml` e la directory `src/main/**`. In altre parole, riteniamo utile creare l'immagine Docker solo quando le pull request vengono integrate sul branch principale e quando le modifiche riguardano solo il codice e le sue dipendenze: se ad esempio venissero modificati il README.md oppure i test, sarebbe inutile sprecare quota di GitHub per buildare una nuova immagine identica alla precedente.
 
 È stato aggiunto un controllo sulla concorrenza per impedire che, nel caso in cui due push ravvicinati su `main` terminino in ordine inverso, venga caricata su DockerHub un'immagine più vecchia con il tag `:latest`. Con `cancel-in-progress: false` l'esecuzione già avviata non viene interrotta e la successiva attende il suo turno.
 ```yaml
