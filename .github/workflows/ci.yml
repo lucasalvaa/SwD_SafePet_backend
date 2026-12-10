@@ -20,7 +20,7 @@ jobs:
     steps:
       # Checkout del codice sorgente
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
 
       # Setup di Java
       - name: Setup JDK 21
