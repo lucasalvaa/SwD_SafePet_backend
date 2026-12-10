@@ -1,0 +1,33 @@
+name: Dependabot Alerts Check
+
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  dependabot-alerts:
+    name: Check Dependabot Alerts
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: read
+
+    steps:
+      - name: Check for open Dependabot alerts
+        env:
+          GHc_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          ALERTS=$(gh api \
+            --paginate \
+            "repos/${REPO}/dependabot/alerts?state=open&severity=high,critical" \
+            --jq 'length' | awk '{s+=$1} END {print s+0}')
+          
+          echo "Open High/Critical Dependabot alerts: $ALERTS"
+          
+          if [ "$ALERTS" -gt 0 ]; then
+            echo "::error::Trovati $ALERTS alert Dependabot (High/Critical) aperti. Controlla la tab Security."
+            exit 1
+          fi

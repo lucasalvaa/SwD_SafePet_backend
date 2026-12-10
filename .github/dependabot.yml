@@ -1,0 +1,53 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "03:00"
+      timezone: "Europe/Rome"
+    reviewers: # richiede una code review prima che la PR possa essere unita al branch master
+      - "lucasalvaa"
+      - "MorganVitiello"
+      - "SimoCimmi"
+    assignees: # assegna la responsabilità della pull-request
+      - "lucasalvaa"
+    labels:
+      - "dependencies"
+      - "maven"
+    commit-message:
+      prefix: "build(deps)"
+
+    groups:
+      spring-boot:
+        patterns:
+          - "org.springframework.boot*"
+      jjwt:
+        patterns:
+          - "io.jsonwebtoken:jjwt-*"
+      openhtmltopdf:
+        patterns:
+          - "io.github.openhtmltopdf:openhtmltopdf-*"
+
+      ignore:
+        - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+          update-types: [ "version-update:semver-major" ] # Evita l'aggiornamento automatico a Spring Boot 4
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Europe/Rome"
+    reviewers:
+      - "lucasalvaa"
+      - "MorganVitiello"
+      - "SimoCimmi"
+    assignees:
+      - "lucasalvaa"
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "ci(deps)"
