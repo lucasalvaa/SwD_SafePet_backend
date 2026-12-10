@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Check for open Dependabot alerts
         env:
-          GHc_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.DEPENDABOT_ALERT_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
