@@ -20,11 +20,11 @@ jobs:
     steps:
       # Checkout del codice sorgente
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
 
       # Setup di Java
       - name: Setup JDK 21
-        uses: actions/setup-java@v6.0.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 21
@@ -36,7 +36,7 @@ jobs:
 
       # Salva il report dei tests
       - name: Upload test results
-        uses: actions/upload-artifact@v7.0.0
+        uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: test-report
@@ -50,7 +50,7 @@ jobs:
       # Salvataggio del report JaCoCo generato durante clean verify
       - name: Upload JaCoCo Report
         if: always()
-        uses: actions/upload-artifact@v7.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: jacoco-report
           path: target/site/jacoco/
@@ -59,7 +59,7 @@ jobs:
 
       - name: Upload Checkstyle Report
         if: always()
-        uses: actions/upload-artifact@v7.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: checkstyle-report
           path: target/site/checkstyle.html
@@ -67,7 +67,7 @@ jobs:
 
       # Salvataggio su CodeCov
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         if: success() || failure()
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -86,7 +86,7 @@ jobs:
       # Salvataggio del .jar ottenuto dalla build nel cloud Github
       - name: Upload Application JAR
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v7.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: application-${{ github.sha }}
           path: target/backend.jar
