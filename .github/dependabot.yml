@@ -51,3 +51,8 @@ updates:
       - "ci"
     commit-message:
       prefix: "ci(deps)"
+
+    groups:
+      github-actions:
+        patterns:
+          - "*"
