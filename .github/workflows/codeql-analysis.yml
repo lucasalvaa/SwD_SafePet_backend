@@ -7,6 +7,7 @@ on:
     branches: [ "main" ]
   schedule:
     - cron: '30 3 * * 1'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,7 +17,7 @@ jobs:
   check-changes:
     name: Check Modified Files
     runs-on: ubuntu-latest
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'workflow_dispatch' && github.event_name != 'schedule'
     permissions:
       contents: read
     steps:
@@ -34,6 +35,8 @@ jobs:
             source_files:
               - 'src/main/java/**'
               - 'src/test/**'
+              - 'pom.xml'
+              - '.mvn/**'
     outputs:
       should_analyze: ${{ steps.filter.outputs.source_files }}
 
@@ -41,7 +44,12 @@ jobs:
     name: Analyze Java
     runs-on: ubuntu-latest
     needs: check-changes
-    if: ${{ always() && (github.event_name == 'schedule' || needs.check-changes.outputs.should_analyze == 'true') }}
+    if: ${{ always() && 
+            (github.event_name == 'workflow_dispatch'  
+            || github.event_name == 'schedule'
+            || needs.check-changes.outputs.should_analyze == 'true')
+        }}
+
     timeout-minutes: 10
     permissions:
       actions: read
@@ -71,6 +79,6 @@ jobs:
         run: mvn clean compile -B -ntp -Dmaven.wagon.http.retryHandler.count=3
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:java"

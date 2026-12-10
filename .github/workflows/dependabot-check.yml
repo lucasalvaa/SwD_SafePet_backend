@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Check for open Dependabot alerts
         env:
-          GHc_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.DEPENDABOT_ALERT_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -28,6 +28,6 @@ jobs:
           echo "Open High/Critical Dependabot alerts: $ALERTS"
           
           if [ "$ALERTS" -gt 0 ]; then
-            echo "::error::Trovati $ALERTS alert Dependabot (High/Critical) aperti. Controlla la tab Security."
+            echo "::error:: $ALERTS open Dependabot High or Critical alerts have been found. Check the Security and Quality tab."
             exit 1
           fi
