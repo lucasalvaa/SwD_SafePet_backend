@@ -28,11 +28,17 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 2
 
+      - name: Resolve base commit SHA
+        id: base_commit
+        run: |
+          BASE_SHA=$(git rev-parse "${{ github.event.workflow_run.head_sha }}~1")
+          echo "sha=${BASE_SHA}" >> "$GITHUB_OUTPUT"
+
       - name: Check paths
         uses: dorny/paths-filter@v4
         id: filter
         with:
-          base: ${{ github.event.workflow_run.head_sha }}~1
+          base: ${{ steps.base_commit.outputs.sha }}
           ref: ${{ github.event.workflow_run.head_sha }}
           filters: |
             docker_files:
