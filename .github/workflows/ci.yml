@@ -13,10 +13,36 @@ permissions:
   contents: read
 
 jobs:
+  check-changes:
+    name: Check Modified Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+
+      - name: Check paths
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          base: ${{ github.event.workflow_run.head_sha }}~1
+          ref: ${{ github.event.workflow_run.head_sha }}
+          filters: |
+            source_files:
+              - 'src/**'
+              - 'pom.xml'
+              - '.mvn/**'
+              - 'checkstyle.xml'
+    outputs:
+      should_build: ${{ steps.filter.outputs.source_files }}
+
   build:
     name: Build & Verify Maven Project
     runs-on: ubuntu-latest
-
+    needs: check-changes
+    if: ${{ github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.should_build == 'true' }}
     steps:
       # Checkout del codice sorgente
       - name: Checkout repository
@@ -42,20 +68,17 @@ jobs:
           name: test-report
           path: target/surefire-reports/
 
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/test-results-action@v1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          file: ./target/surefire-reports/TEST-*.xml
+
       # Generazione e salvataggio report Checkstyle
       - name: Generate Checkstyle Report
         if: always()
         run: mvn -B -ntp checkstyle:checkstyle
-
-      # Salvataggio del report JaCoCo generato durante clean verify
-      - name: Upload JaCoCo Report
-        if: always()
-        uses: actions/upload-artifact@v7.0.0
-        with:
-          name: jacoco-report
-          path: target/site/jacoco/
-          if-no-files-found: ignore
-          retention-days: 7
 
       - name: Upload Checkstyle Report
         if: always()
@@ -65,7 +88,16 @@ jobs:
           path: target/site/checkstyle.html
           if-no-files-found: ignore
 
-      # Salvataggio su CodeCov
+      # Salvataggio del report JaCoCo nella action e su CodeCov
+      - name: Upload JaCoCo Report
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: jacoco-report
+          path: target/site/jacoco/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         if: success() || failure()
@@ -75,13 +107,6 @@ jobs:
           flags: unittests
           name: codecov-umbrella
           fail_ci_if_error: false
-
-      - name: Upload test results to Codecov
-        if: ${{ !cancelled() }}
-        uses: codecov/test-results-action@v1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          file: ./target/surefire-reports/TEST-*.xml
 
       # Salvataggio del .jar ottenuto dalla build nel cloud Github
       - name: Upload Application JAR
