@@ -35,6 +35,8 @@ jobs:
             source_files:
               - 'src/main/java/**'
               - 'src/test/**'
+              - 'pom.xml'
+              - '.mvn/**'
     outputs:
       should_analyze: ${{ steps.filter.outputs.source_files }}
 
