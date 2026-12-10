@@ -20,15 +20,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-          fetch-depth: 2
+          persist-credentials: false
 
       - name: Check paths
         uses: dorny/paths-filter@v4
         id: filter
         with:
-          base: ${{ github.event.workflow_run.head_sha }}~1
-          ref: ${{ github.event.workflow_run.head_sha }}
           filters: |
             source_files:
               - 'src/**'
