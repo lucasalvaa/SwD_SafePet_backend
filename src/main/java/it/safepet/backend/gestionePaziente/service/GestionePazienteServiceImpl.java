@@ -122,7 +122,7 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
         return LinkingCodeResponseDTO.from(linkingCode);
     }
 
-    private String generaCodice() {
+    String generaCodice() {
         final SecureRandom random = new SecureRandom();
         final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         StringBuilder sb = new StringBuilder();
