@@ -32,6 +32,7 @@ updates:
     ignore:
       - dependency-name: "org.springframework.boot*"
         update-types: [ "version-update:semver-major" ] # Evita l'aggiornamento automatico a Spring Boot 4
+      - dependency-name: "org.openjdk.jmh:jmh-core" # Versione 1.37-extended gestita localmente per AMBER
 
   - package-ecosystem: "github-actions"
     directory: "/"
