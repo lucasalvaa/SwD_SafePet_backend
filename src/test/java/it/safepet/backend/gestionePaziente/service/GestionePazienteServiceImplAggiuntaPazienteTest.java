@@ -1,4 +1,4 @@
-package it.safepet.backend.gestionePaziente.Service;
+package it.safepet.backend.gestionePaziente.service;
 
 import it.safepet.backend.autenticazione.jwt.AuthContext;
 import it.safepet.backend.autenticazione.jwt.AuthenticatedUser;
@@ -9,7 +9,6 @@ import it.safepet.backend.exception.UnauthorizedException;
 import it.safepet.backend.gestionePaziente.dto.PazienteRequestDTO;
 import it.safepet.backend.gestionePaziente.model.LinkingCode;
 import it.safepet.backend.gestionePaziente.repository.LinkingCodeRepository;
-import it.safepet.backend.gestionePaziente.service.GestionePazienteServiceImpl;
 import it.safepet.backend.gestionePet.model.Pet;
 import it.safepet.backend.gestioneUtente.model.Veterinario;
 import it.safepet.backend.gestioneUtente.repository.VeterinarioRepository;

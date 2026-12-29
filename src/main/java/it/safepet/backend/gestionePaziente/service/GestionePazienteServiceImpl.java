@@ -122,22 +122,25 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
         return LinkingCodeResponseDTO.from(linkingCode);
     }
 
+    // Istanza condivisa e thread-safe: evita il costo di inizializzazione di SecureRandom ad ogni chiamata
+    private static final SecureRandom RANDOM = new SecureRandom();
+    private static final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final int LETTER_COUNT = 3;
+    private static final int DIGIT_COUNT = 5;
+
+    // Costruzione diretta su char[8] con SecureRandom riusato
     String generaCodice() {
-        final SecureRandom random = new SecureRandom();
-        final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        StringBuilder sb = new StringBuilder();
+        final char[] code = new char[LETTER_COUNT + DIGIT_COUNT];
 
-        for (int i = 0; i < 3; i++) {
-            int index = random.nextInt(LETTERS.length());
-            sb.append(LETTERS.charAt(index));
+        for (int i = 0; i < LETTER_COUNT; i++) {
+            code[i] = LETTERS.charAt(RANDOM.nextInt(LETTERS.length()));
         }
 
-        for (int i = 0; i < 5; i++) {
-            int digit = random.nextInt(10); // 0-9
-            sb.append(digit);
+        for (int i = 0; i < DIGIT_COUNT; i++) {
+            code[LETTER_COUNT + i] = (char) ('0' + RANDOM.nextInt(10));
         }
 
-        return sb.toString();
+        return new String(code);
     }
 
     // ================================================================
