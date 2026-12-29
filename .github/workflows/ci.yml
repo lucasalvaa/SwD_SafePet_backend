@@ -116,12 +116,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
 
+      - name: Setup Snyk CLI
+        uses: snyk/actions/setup@v1
+
       - name: Snyk Vulnerability Scan
-        uses: snyk/actions/maven@v1
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          args: --severity-threshold=high
+        run: snyk test --severity-threshold=high
 
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v8
