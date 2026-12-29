@@ -1,58 +1,104 @@
 package it.safepet.backend.gestioneCondivisioneDati.html;
 
+import it.safepet.backend.gestioneCartellaClinica.dto.CartellaClinicaResponseDTO;
+import it.safepet.backend.gestioneCartellaClinica.dto.PatologiaResponseDTO;
+import it.safepet.backend.gestioneCartellaClinica.dto.TerapiaResponseDTO;
+import it.safepet.backend.gestioneCartellaClinica.dto.VaccinazioneResponseDTO;
+import it.safepet.backend.gestioneCartellaClinica.dto.VisitaMedicaResponseDTO;
 import it.safepet.backend.gestioneCondivisioneDati.dto.CondivisioneDatiPetResponseDTO;
-
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Base64;
+import java.util.List;
 
 public class LibrettoPetHtmlBuilder {
 
+    // Logo codificato una sola volta in memoria (evita I/O su disco e Base64 ad ogni chiamata)
+    private static final String LOGO_DATA_URL = loadLogoAsDataUrl();
+
     /**
-     * Carica il logo del progetto come Data URL Base64.
+     * Carica il logo del progetto come Data URL Base64 una sola volta all'avvio.
      *
-     * <p>Questo permette di inserire l'immagine direttamente nell'HTML
-     * senza fare riferimento a un file esterno. Se il file non viene trovato
-     * o si verifica un errore, viene restituita una stringa vuota.</p>
+     * <p>Prova prima il caricamento dal classpath (funziona anche da JAR) e, in fallback,
+     * dal percorso su filesystem. Se il file non viene trovato restituisce "".</p>
      *
      * @return una stringa Data URL contenente l'immagine in Base64,
      *         oppure "" se il caricamento fallisce
      */
-
-    private String loadLogoAsDataUrl() {
+    private static String loadLogoAsDataUrl() {
         try {
-            byte[] bytes = Files.readAllBytes(Paths.get("src/main/resources/images/logo1.png"));
-            String base64 = Base64.getEncoder().encodeToString(bytes);
+            final byte[] bytes;
+            try (InputStream is = LibrettoPetHtmlBuilder.class.getResourceAsStream("/images/logo1.png")) {
+                if (is != null) {
+                    bytes = is.readAllBytes();
+                } else {
+                    bytes = Files.readAllBytes(Paths.get("src/main/resources/images/logo1.png"));
+                }
+            }
+            final String base64 = Base64.getEncoder().encodeToString(bytes);
             return "data:image/png;base64," + base64;
-        } catch (Exception e) {
+        } catch (final Exception e) {
             return ""; // niente logo se fallisce
         }
     }
 
+    // Costruzione lineare delle righe HTML con StringBuilder al posto di Stream.reduce/String::concat
+    private String buildVaccinazioniRows(final List<VaccinazioneResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 96);
+        for (final VaccinazioneResponseDTO v : list) {
+            sb.append("<tr><td>").append(v.getNomeVaccino())
+                    .append("</td><td>").append(v.getDataDiSomministrazione())
+                    .append("</td><td>").append(v.getRichiamoPrevisto())
+                    .append("</td><td>").append(v.getTipologia())
+                    .append("</td></tr>");
+        }
+        return sb.toString();
+    }
+
+    private String buildPatologieRows(final List<PatologiaResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 80);
+        for (final PatologiaResponseDTO p : list) {
+            sb.append("<tr><td>").append(p.getNome())
+                    .append("</td><td>").append(p.getDataDiDiagnosi())
+                    .append("</td><td>").append(p.getSintomiOsservati())
+                    .append("</td></tr>");
+        }
+        return sb.toString();
+    }
+
+    private String buildTerapieRows(final List<TerapiaResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 110);
+        for (final TerapiaResponseDTO t : list) {
+            sb.append("<tr><td>").append(t.getNome())
+                    .append("</td><td>").append(t.getDurata())
+                    .append("</td><td>").append(t.getFormaFarmaceutica())
+                    .append("</td><td>").append(t.getViaDiSomministrazione())
+                    .append("</td><td>").append(t.getFrequenza())
+                    .append("</td></tr>");
+        }
+        return sb.toString();
+    }
+
+    private String buildVisiteRows(final List<VisitaMedicaResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 64);
+        for (final VisitaMedicaResponseDTO v : list) {
+            sb.append("<tr><td>").append(v.getNome())
+                    .append("</td><td>").append(v.getData())
+                    .append("</td></tr>");
+        }
+        return sb.toString();
+    }
+
     // Creazione documento HTML e CSS
     @SuppressWarnings("checkstyle:MethodLength")
-    public String buildHtmlCSS(CondivisioneDatiPetResponseDTO dto) {
+    public String buildHtmlCSS(final CondivisioneDatiPetResponseDTO dto) {
+        final CartellaClinicaResponseDTO cartella = dto.getCartellaClinica();
 
-        String vaccinazioni = dto.getCartellaClinica().getVaccinazioni().stream()
-                .map(v -> "<tr><td>" + v.getNomeVaccino() + "</td><td>" + v.getDataDiSomministrazione() + "</td><td>"
-                        + v.getRichiamoPrevisto() + "</td><td>" + v.getTipologia() + "</td></tr>")
-                .reduce("", String::concat);
-
-        String patologie = dto.getCartellaClinica().getPatologie().stream()
-                .map(p -> "<tr><td>" + p.getNome() + "</td><td>" + p.getDataDiDiagnosi() + "</td><td>" + p.getSintomiOsservati()
-                        + "</td></tr>")
-                .reduce("", String::concat);
-
-        String terapie = dto.getCartellaClinica().getTerapie().stream()
-                .map(t -> "<tr><td>" + t.getNome() + "</td><td>" + t.getDurata() + "</td><td>" + t.getFormaFarmaceutica()
-                        + "</td><td>" + t.getViaDiSomministrazione() + "</td><td>" + t.getFrequenza() + "</td></tr>" )
-                .reduce("", String::concat);
-
-        String visite = dto.getCartellaClinica().getVisiteMediche().stream()
-                .map(v -> "<tr><td>" + v.getNome() + "</td><td>" + v.getData() + "</td></tr>")
-                .reduce("", String::concat);
-
-        String logoSrc = loadLogoAsDataUrl();
+        final String vaccinazioni = buildVaccinazioniRows(cartella.getVaccinazioni());
+        final String patologie = buildPatologieRows(cartella.getPatologie());
+        final String terapie = buildTerapieRows(cartella.getTerapie());
+        final String visite = buildVisiteRows(cartella.getVisiteMediche());
 
         return """
         <html>
@@ -169,14 +215,17 @@ public class LibrettoPetHtmlBuilder {
             </table>
         </body>
         </html>
-        """.formatted(logoSrc, dto.getPet().getNome(), dto.getPet().getSpecie(),
+        """.formatted(
+                LOGO_DATA_URL,
+                dto.getPet().getNome(),
+                dto.getPet().getSpecie(),
                 dto.getPet().getRazza(),
                 dto.getPet().getSesso(),
                 dto.getPet().getDataNascita(),
                 dto.getPet().getPeso(),
                 dto.getPet().getColoreMantello(),
                 dto.getPet().getMicrochip(),
-                dto.getPet().getSterilizzato() ? "Sì" : "No",
+                Boolean.TRUE.equals(dto.getPet().getSterilizzato()) ? "Sì" : "No",
                 dto.getProprietario().getNome(),
                 dto.getProprietario().getCognome(),
                 dto.getProprietario().getEmail(),
