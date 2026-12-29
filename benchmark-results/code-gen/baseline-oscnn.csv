@@ -1,0 +1,2 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit"
+"it.safepet.backend.gestionePaziente.service.CodeGenBenchmark.generaCodice","avgt",1,200,"3,423218","0,013215","us/op"

@@ -1,0 +1,258 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.9, Java HotSpot(TM) 64-Bit Server VM, 21.0.9+7-LTS-338
+# VM invoker: C:\Program Files\Java\jdk-21\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.safepet.backend.reportCliniche.service.ReportClinicheServiceImplPrelevaDatiMappaTest_JU5Benchmark.benchmark_TC_PrelevaDatiMappa_5
+
+# Run progress: 0,00% complete, ETA 00:00:50
+# Fork: 1 of 2
+# Warmup Iteration   1: Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+1018124,400 us/op
+# Warmup Iteration   2: 2473,093 us/op
+# Warmup Iteration   3: 1718,353 us/op
+# Warmup Iteration   4: 1155,515 us/op
+# Warmup Iteration   5: 1034,986 us/op
+# Warmup Iteration   6: 953,464 us/op
+# Warmup Iteration   7: 909,717 us/op
+# Warmup Iteration   8: 882,157 us/op
+# Warmup Iteration   9: 861,979 us/op
+# Warmup Iteration  10: 869,821 us/op
+# Warmup Iteration  11: 860,141 us/op
+# Warmup Iteration  12: 843,916 us/op
+# Warmup Iteration  13: 833,643 us/op
+# Warmup Iteration  14: 831,307 us/op
+# Warmup Iteration  15: 956,129 us/op
+# Warmup Iteration  16: 815,970 us/op
+# Warmup Iteration  17: 809,128 us/op
+# Warmup Iteration  18: 800,072 us/op
+# Warmup Iteration  19: 804,604 us/op
+# Warmup Iteration  20: 803,746 us/op
+# Warmup Iteration  21: 802,266 us/op
+# Warmup Iteration  22: 794,557 us/op
+# Warmup Iteration  23: 797,259 us/op
+# Warmup Iteration  24: 790,369 us/op
+# Warmup Iteration  25: 803,611 us/op
+# Warmup Iteration  26: 790,228 us/op
+# Warmup Iteration  27: 800,441 us/op
+# Warmup Iteration  28: 788,360 us/op
+# Warmup Iteration  29: 794,928 us/op
+# Warmup Iteration  30: 816,036 us/op
+# Warmup Iteration  31: 797,760 us/op
+# Warmup Iteration  32: 792,502 us/op
+# Warmup Iteration  33: 800,319 us/op
+# Warmup Iteration  34: 797,564 us/op
+# Warmup Iteration  35: 809,523 us/op
+# Warmup Iteration  36: 800,639 us/op
+# Warmup Iteration  37: 804,407 us/op
+# Warmup Iteration  38: 788,639 us/op
+# Warmup Iteration  39: 781,280 us/op
+# Warmup Iteration  40: 785,004 us/op
+# Warmup Iteration  41: 803,196 us/op
+# Warmup Iteration  42: 791,277 us/op
+# Warmup Iteration  43: 793,277 us/op
+# Warmup Iteration  44: 789,700 us/op
+# Warmup Iteration  45: 821,538 us/op
+# Warmup Iteration  46: 795,007 us/op
+# Warmup Iteration  47: 799,770 us/op
+# Warmup Iteration  48: 792,630 us/op
+# Warmup Iteration  49: 799,853 us/op
+# Warmup Iteration  50: 792,111 us/op
+# Warmup Iteration  51: 797,461 us/op
+# Warmup Iteration  52: 797,274 us/op
+# Warmup Iteration  53: 803,188 us/op
+# Warmup Iteration  54: 801,379 us/op
+# Warmup Iteration  55: 813,693 us/op
+# Warmup Iteration  56: 782,977 us/op
+# Warmup Iteration  57: 783,186 us/op
+# Warmup Iteration  58: 775,845 us/op
+# Warmup Iteration  59: 785,812 us/op
+# Warmup Iteration  60: 805,689 us/op
+# Warmup Iteration  61: 794,729 us/op
+# Warmup Iteration  62: 786,955 us/op
+# Warmup Iteration  63: 790,297 us/op
+# Warmup Iteration  64: 785,164 us/op
+# Warmup Iteration  65: 801,222 us/op
+# Warmup Iteration  66: 790,822 us/op
+# Warmup Iteration  67: 795,445 us/op
+# Warmup Iteration  68: 788,605 us/op
+# Warmup Iteration  69: 785,838 us/op
+# Warmup Iteration  70: 791,672 us/op
+# Warmup Iteration  71: 800,259 us/op
+# Warmup Iteration  72: 794,572 us/op
+# Warmup Iteration  73: 795,578 us/op
+# Warmup Iteration  74: 779,232 us/op
+# Warmup Iteration  75: 829,055 us/op
+# Warmup Iteration  76: 780,101 us/op
+# Warmup Iteration  77: 783,760 us/op
+# Warmup Iteration  78: 787,859 us/op
+# Warmup Iteration  79: 791,097 us/op
+# Warmup Iteration  80: 792,541 us/op
+# Warmup Iteration  81: 791,451 us/op
+# Warmup Iteration  82: 788,029 us/op
+# Warmup Iteration  83: 793,215 us/op
+# Warmup Iteration  84: 789,930 us/op
+# Warmup Iteration  85: 802,635 us/op
+# Warmup Iteration  86: 789,869 us/op
+# Warmup Iteration  87: 798,374 us/op
+# Warmup Iteration  88: 793,700 us/op
+# Warmup Iteration  89: 800,867 us/op
+# Warmup Iteration  90: 804,285 us/op
+# Warmup Iteration  91: 801,045 us/op
+# Warmup Iteration  92: 781,905 us/op
+# Warmup Iteration  93: 788,580 us/op
+# Warmup Iteration  94: 778,024 us/op
+# Warmup Iteration  95: 798,444 us/op
+# Warmup Iteration  96: 785,202 us/op
+# Warmup Iteration  97: 795,076 us/op
+# Warmup Iteration  98: 793,134 us/op
+# Warmup Iteration  99: 793,821 us/op
+# Warmup Iteration 100: 791,542 us/op
+# Warmup Iteration 101: 825,021 us/op
+# Warmup Iteration 102: 800,431 us/op
+# Warmup Iteration 103: 798,889 us/op
+# Warmup Iteration 104: 810,574 us/op
+# Warmup Iteration 105: 843,927 us/op
+# Warmup Iteration 106: 795,570 us/op
+
+# Run progress: 50,00% complete, ETA 00:01:46
+# Fork: 2 of 2
+# Warmup Iteration   1: Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+250429,625 us/op
+# Warmup Iteration   2: 2309,991 us/op
+# Warmup Iteration   3: 1709,716 us/op
+# Warmup Iteration   4: 1122,310 us/op
+# Warmup Iteration   5: 964,484 us/op
+# Warmup Iteration   6: 913,056 us/op
+# Warmup Iteration   7: 873,284 us/op
+# Warmup Iteration   8: 847,948 us/op
+# Warmup Iteration   9: 852,432 us/op
+# Warmup Iteration  10: 854,078 us/op
+# Warmup Iteration  11: 818,904 us/op
+# Warmup Iteration  12: 796,240 us/op
+# Warmup Iteration  13: 800,540 us/op
+# Warmup Iteration  14: 800,574 us/op
+# Warmup Iteration  15: 783,986 us/op
+# Warmup Iteration  16: 773,756 us/op
+# Warmup Iteration  17: 776,470 us/op
+# Warmup Iteration  18: 773,916 us/op
+# Warmup Iteration  19: 774,480 us/op
+# Warmup Iteration  20: 760,539 us/op
+# Warmup Iteration  21: 763,217 us/op
+# Warmup Iteration  22: 757,829 us/op
+# Warmup Iteration  23: 759,468 us/op
+# Warmup Iteration  24: 765,331 us/op
+# Warmup Iteration  25: 762,364 us/op
+# Warmup Iteration  26: 770,054 us/op
+# Warmup Iteration  27: 764,080 us/op
+# Warmup Iteration  28: 774,068 us/op
+# Warmup Iteration  29: 781,193 us/op
+# Warmup Iteration  30: 768,900 us/op
+# Warmup Iteration  31: 768,217 us/op
+# Warmup Iteration  32: 762,648 us/op
+# Warmup Iteration  33: 766,132 us/op
+# Warmup Iteration  34: 763,159 us/op
+# Warmup Iteration  35: 766,898 us/op
+# Warmup Iteration  36: 774,308 us/op
+# Warmup Iteration  37: 763,325 us/op
+# Warmup Iteration  38: 759,687 us/op
+# Warmup Iteration  39: 772,541 us/op
+# Warmup Iteration  40: 763,525 us/op
+# Warmup Iteration  41: 761,017 us/op
+# Warmup Iteration  42: 760,412 us/op
+# Warmup Iteration  43: 771,688 us/op
+# Warmup Iteration  44: 781,516 us/op
+# Warmup Iteration  45: 764,659 us/op
+# Warmup Iteration  46: 769,920 us/op
+# Warmup Iteration  47: 766,109 us/op
+# Warmup Iteration  48: 775,473 us/op
+# Warmup Iteration  49: 774,638 us/op
+# Warmup Iteration  50: 769,857 us/op
+# Warmup Iteration  51: 767,672 us/op
+# Warmup Iteration  52: 760,403 us/op
+# Warmup Iteration  53: 771,721 us/op
+# Warmup Iteration  54: 763,418 us/op
+# Warmup Iteration  55: 764,635 us/op
+# Warmup Iteration  56: 758,751 us/op
+# Warmup Iteration  57: 762,781 us/op
+# Warmup Iteration  58: 772,696 us/op
+# Warmup Iteration  59: 780,105 us/op
+# Warmup Iteration  60: 769,413 us/op
+# Warmup Iteration  61: 772,888 us/op
+# Warmup Iteration  62: 769,858 us/op
+# Warmup Iteration  63: 770,442 us/op
+# Warmup Iteration  64: 771,606 us/op
+# Warmup Iteration  65: 766,101 us/op
+# Warmup Iteration  66: 770,441 us/op
+# Warmup Iteration  67: 766,744 us/op
+# Warmup Iteration  68: 788,228 us/op
+# Warmup Iteration  69: 765,480 us/op
+# Warmup Iteration  70: 774,519 us/op
+# Warmup Iteration  71: 766,324 us/op
+# Warmup Iteration  72: 766,712 us/op
+# Warmup Iteration  73: 779,974 us/op
+# Warmup Iteration  74: 766,588 us/op
+# Warmup Iteration  75: 763,249 us/op
+# Warmup Iteration  76: 764,133 us/op
+# Warmup Iteration  77: 764,629 us/op
+# Warmup Iteration  78: 775,725 us/op
+# Warmup Iteration  79: 772,346 us/op
+# Warmup Iteration  80: 775,374 us/op
+# Warmup Iteration  81: 769,084 us/op
+# Warmup Iteration  82: 769,729 us/op
+# Warmup Iteration  83: 768,030 us/op
+# Warmup Iteration  84: 769,034 us/op
+# Warmup Iteration  85: 765,720 us/op
+# Warmup Iteration  86: 770,975 us/op
+# Warmup Iteration  87: 769,629 us/op
+# Warmup Iteration  88: 785,289 us/op
+# Warmup Iteration  89: 771,823 us/op
+# Warmup Iteration  90: 764,663 us/op
+# Warmup Iteration  91: 776,263 us/op
+# Warmup Iteration  92: 761,850 us/op
+# Warmup Iteration  93: 767,039 us/op
+# Warmup Iteration  94: 762,377 us/op
+# Warmup Iteration  95: 769,633 us/op
+# Warmup Iteration  96: 762,648 us/op
+# Warmup Iteration  97: 770,732 us/op
+# Warmup Iteration  98: 784,652 us/op
+# Warmup Iteration  99: 766,911 us/op
+# Warmup Iteration 100: 772,655 us/op
+# Warmup Iteration 101: 795,539 us/op
+# Warmup Iteration 102: 782,940 us/op
+# Warmup Iteration 103: 783,716 us/op
+# Warmup Iteration 104: 776,924 us/op
+# Warmup Iteration 105: 765,005 us/op
+# Warmup Iteration 106: 768,823 us/op
+# Warmup Iteration 107: 768,288 us/op
+
+
+Result "it.safepet.backend.reportCliniche.service.ReportClinicheServiceImplPrelevaDatiMappaTest_JU5Benchmark.benchmark_TC_PrelevaDatiMappa_5":
+  788,401 ±(99.9%) 6,329 us/op [Average]
+  (min, avg, max) = (757,829, 788,401, 956,129), stdev = 26,797
+  CI (99.9%): [782,072, 794,730] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:03:34
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                                                                          Mode  Cnt    Score   Error  Units
+reportCliniche.service.ReportClinicheServiceImplPrelevaDatiMappaTest_JU5Benchmark.benchmark_TC_PrelevaDatiMappa_5  avgt  200  788,401 ± 6,329  us/op
+
+Benchmark result is saved to benchmark-results/report-cliniche-ju2jmh/baseline-oscnn.csv

@@ -1,0 +1,2 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit"
+"it.safepet.backend.reportCliniche.service.ReportClinicheServiceImplPrelevaDatiMappaTest_JU5Benchmark.benchmark_TC_PrelevaDatiMappa_5","avgt",1,200,"788,401249","6,328983","us/op"

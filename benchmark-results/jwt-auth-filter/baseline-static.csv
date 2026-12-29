@@ -1,0 +1,2 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit"
+"it.safepet.backend.benchmarks.JwtAuthFilterBenchmark.doFilterAuthenticatedRequestStatic","avgt",1,20,"24,532733","0,166148","us/op"

@@ -1,0 +1,3 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit","Param: recordsCount"
+"it.safepet.backend.gestioneCondivisioneDati.html.LibrettoPetHtmlBuilderBenchmark.buildHtmlCss","avgt",1,200,"253,495646","1,008446","us/op",10
+"it.safepet.backend.gestioneCondivisioneDati.html.LibrettoPetHtmlBuilderBenchmark.buildHtmlCss","avgt",1,200,"301,865516","1,304801","us/op",50

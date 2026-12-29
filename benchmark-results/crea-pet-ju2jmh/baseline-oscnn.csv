@@ -1,0 +1,2 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit"
+"it.safepet.backend.gestionePet.service.GestionePetServiceImplCreaPetTest_JU5Benchmark.benchmark_TC_CreaPet_21","avgt",1,200,"1278,883220","12,945406","us/op"
