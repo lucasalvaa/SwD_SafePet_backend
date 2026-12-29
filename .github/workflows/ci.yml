@@ -111,7 +111,7 @@ jobs:
           fail_ci_if_error: false
 
       - name: GitGuardian Secret Scanning
-        uses: GitGuardian/ggshield/action@v1
+        uses: GitGuardian/ggshield/actions/secret@v1.57.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
