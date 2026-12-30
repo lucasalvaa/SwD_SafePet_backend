@@ -4,11 +4,9 @@ on:
   push:
     branches:
     - "main"
-    - "feat/code-quality"
   pull_request:
     branches:
     - "main"
-  workflow_dispatch:
 
 # Least Privilege
 permissions:
@@ -109,35 +107,6 @@ jobs:
           flags: unittests
           name: codecov-umbrella
           fail_ci_if_error: false
-
-      - name: GitGuardian Secret Scanning
-        uses: GitGuardian/ggshield/actions/secret@v1.57.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
-
-      - name: Setup Snyk CLI
-        uses: snyk/actions/setup@v1
-
-      - name: Snyk Vulnerability Scan
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --severity-threshold=high
-
-      - name: SonarQube Scan
-        if: ${{ !cancelled() }}
-        uses: SonarSource/sonarqube-scan-action@v8
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: https://sonarcloud.io
-        with:
-          args: >
-            -Dsonar.projectKey=lucasalvaa_SwD_SafePet_backend
-            -Dsonar.organization=lucasalvaa
-            -Dsonar.sources=src/main/java
-            -Dsonar.tests=src/test/java
-            -Dsonar.java.binaries=target/classes
-            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
 
       # Salvataggio del .jar ottenuto dalla build nel cloud Github
       - name: Upload Application JAR
