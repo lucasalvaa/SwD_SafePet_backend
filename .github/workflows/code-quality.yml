@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - "main"
-      - "feat/code-quality" #da rimuovere
   pull_request:
     branches:
       - "main"
