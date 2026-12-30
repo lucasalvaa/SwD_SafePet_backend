@@ -32,6 +32,7 @@ jobs:
               - 'pom.xml'
               - '.mvn/**'
               - 'checkstyle.xml'
+              - '.github/workflows/ci.yml'
     outputs:
       should_build: ${{ steps.filter.outputs.source_files }}
 
@@ -44,6 +45,8 @@ jobs:
       # Checkout del codice sorgente
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
       # Setup di Java
       - name: Setup JDK 21
